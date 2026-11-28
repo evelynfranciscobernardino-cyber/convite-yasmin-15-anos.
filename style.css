@@ -1,0 +1,496 @@
+:root {
+    --g1: #0b3d2b;
+    --g2: #06251a;
+    --g3: #1f6b47;
+    --au: #d4af37;
+    --au2: #8c6d1f;
+    --au3: #f4e08a;
+    --pe: #f6f1e4;
+    --p0: url(images/fundo.jpg);
+    box-sizing: border-box;
+    color-scheme: dark;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    --p1: url("images/Yasmin.2.jpeg");
+}
+
+* {
+    box-sizing: inherit;/**/
+    margin: 0;/**/
+}
+
+html {
+    scroll-behavior: smooth;
+    /* posso escolher a meneira que farei a rolagem do meu site, e as animações dele*/
+    scroll-padding-top: env(safe-area-inset-top, 0px);
+
+    /* define uma margem na aréa de rolagem,quando a página rola até o final ela não fica colada lá, ela fica um pouco mais em baixo respeitando o espaço.Env(safe-area-inset-top), é uma váriavél do navegador que informa quanto espaço é ocupado por coisas como recorte de camera ou barra de status. O 0px é o valor de reserva, em navegadores que não suportam isto, o espaço é zero e nada muda. Mas para funcionar corretamente o head do html, precisa desta tag: <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">. sem ela não ginga*/
+}
+
+body {
+    background: var(--g2) radial-gradient(ellipse at 50% 0, var(--g3), var(--g1) 45%, var(--g2) 85%) fixed;
+    color: var(--pe);
+    /*Essas duas linhas estão no body e definem o fundo e a cor do texto da página inteira. e o fixed faz o fundo ficar fixo na tela*/
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.25rem;
+    line-height: 1.55;
+    /*Altura da linha*/
+    overflow-x: hidden;
+    /*Controla o que acontece quando algo passa da largura da tela (no eixo horizontal, o x). Com hidden, tudo que ultrapassa é cortado e a barra de rolagem horizontal não aparece.*/
+}
+
+.quinze {
+    font-family: 'Cinzel', serif;
+    letter-spacing: .22em;
+    /*da espaçamento nas letras*/
+
+    text-transform: uppercase;
+    /*Deixa todas as letras maiusculas*/
+}
+
+.FE {
+    font-family: 'Great Vibes', cursive;
+    font-weight: 400;
+    /*espessura da fonte*/
+}
+
+.Ouro {
+    background: linear-gradient(120deg, var(--au2), var(--au3), var(--au), var(--au2));
+    -webkit-background-clip: text;
+    /*aplica a cor*/
+
+    background-clip: text;
+    /*corta o fundo no formato das letras. O degradê dourado, que normalmente apareceria num retângulo atrás do texto, passa a aparecer só dentro das letras.*/
+
+    color: transparent;
+    /*deixa o fundo das letras trasparente*/
+}
+
+section {
+    position: relative;
+    padding: 72px 20px;
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+h2 {
+    font-size: clamp(2.6rem, 9vw, 3.8rem); /*tamanho da fonte*/
+    line-height: 1.25; /*espaçamento na linha*/
+    margin-bottom: 10px; /*margem*/
+}
+
+.descricao /*lead antes*/{
+    font-style: italic; /*estilo fonte*/
+    color: #e8dfc4; /*cor*/
+    max-width: 520px; /*a largura máxima do bloco de texto*/
+    margin: 0 auto 28px; /*margem: cima, laterais, baixo*/
+}
+
+.orn /*ornamento*/{
+    color: var(--au);/*cor*/
+    font-size: 1.6rem;/*tamanho da fonte*/
+    margin: 6px 0 18px;/*margem*/
+    letter-spacing: .5em;/*aumenta o espaço*/
+}
+
+.revela {
+    opacity: 0;
+    /*opacidade zero, ou seja, o elemento fica invisível no começo*/
+
+    transform: translateY(34px);
+    /*não é da letra, é do elemento inteiro (texto, foto, cartão, o que tiver a classe). translateY(34px) desloca ele 34px para baixo da posição original. Então ele começa invisível e um pouco abaixo do lugar final.*/
+
+    transition: opacity 1.2s ease, transform 1.2s ease;
+    /*não define onde aparece, define como a mudança acontece. Quando o elemento ganhar a classe .in (que no seu CSS tem opacity: 1; transform: none;), em vez de mudar de repente, ele muda durante 1,2 segundo, de forma suave (ease começa e termina devagar). Essa transição vale para duas propriedades: a opacity e a transform.*/
+}
+
+.revela.in {
+    opacity: 1;
+    transform: none;
+}
+
+.foto {
+    position: relative;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 10px;
+    border: 2px solid var(--au);
+    background: var(--g2);
+    box-shadow: 0 0 0 5px var(--g2),
+    0 0 0 6px var(--au2),
+    0 18px 50px rgba(0, 0, 0, .6),
+    0 0 40px rgba(212, 175, 55, .25);
+}
+
+.foto img,
+.foto .ft {
+    display: block; /*Imagens são inline por padrão, o que cria um pequeno espaço vazio embaixo delas (por causa do alinhamento com o texto). Com block, a imagem vira um bloco, ocupa a própria linha e esse espaço some, então a foto encaixa certinho na moldura.*/
+
+    width: 100%; /*A imagem ocupa toda a largura do espaço disponível dentro da moldura. Se a moldura é pequena (celular), a foto encolhe junto. Se é maior, a foto acompanha.*/
+
+    aspect-ratio: 444 / 345; /*Define a proporção entre largura e altura: 444 de largura para 345 de altura, ou seja, uma foto levemente mais larga que alta (paisagem). O navegador calcula a altura automaticamente a partir da largura. Por exemplo, se a largura for 444px, a altura será 345px.*/
+
+    background-image: var(--p1);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.foto::after /*O ::after é um pseudo-elemento: o CSS cria uma caixa extra depois do conteúdo da moldura, sem você escrever nada no HTML. É parente do ::before que vimos na capa.*/
+{
+    content: ""; /*Obrigatório para o pseudo-elemento existir. Fica vazio porque a caixa só serve para o efeito visual.*/
+
+    position: absolute;/*Tira a caixa do fluxo normal e permite posicioná-la livremente dentro da moldura (que tem position: relative). Ela fica por cima da foto.*/
+
+    inset: 10px;
+
+    box-shadow: inset 0 0 40px rgba(0, 0, 0, .35);
+
+    pointer-events: none;/*Faz a caixa ser "transparente" para cliques e toques. Como ela fica por cima da foto, sem isso ela bloquearia o clique ou o toque na imagem.*/
+}
+
+.foto.tall img {
+    aspect-ratio: 444/345; /*Define a proporção entre largura e altura*/
+}
+
+.hero {
+    min-height: 100svh;
+    /*a capa tem no mínimo a altura da tela do celular. svh é a altura "segura" da tela, descontando as barras do navegador, então nada fica escondido embaixo.*/
+
+    display: flex;
+    flex-direction: column;
+    /*coloca os elementos embaixo do outro em colunas*/
+    align-items: center;
+
+    justify-content: center;
+
+    max-width: none;
+    /*remove o limite da largura que a regra SECTION colocou*/
+
+    overflow: hidden;
+    /* corta o que passar das bordas da capa.Serve para o fundo com zoom animado não "vazar" para fora.*/
+
+    padding-top: 56px;
+
+    position: relative;
+    isolation: isolate;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: -1px;
+
+    height: 1000px;
+
+    background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(5, 35, 25, 0.15) 25%,
+        rgba(5, 35, 25, 0.65) 65%,
+        #052319 100%
+    );
+
+    pointer-events: none;
+    z-index: 0;
+}
+
+.hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+/*Esse bloco cria o fundo da capa: uma foto desfocada e escurecida, com um zoom lento, que fica atrás do conteúdo do .hero.*/
+
+.hero::before
+/*O ::before é um pseudo-elemento: o CSS cria uma "caixa extra" dentro do .hero, antes do conteúdo, sem você precisar escrever nada no HTML. Aqui ela serve só como camada de fundo.*/
+    {
+
+    content: "";
+    /*Obrigatório para o pseudo-elemento existir. Está vazio porque a caixa não tem texto, só serve para mostrar a imagem.*/
+
+    position: absolute;
+    /*Tira a caixa do fluxo normal e permite posicioná-la livremente dentro do .hero (que tem position: relative vindo da regra section).*/
+
+    inset: -6%;
+    /*Atalho para top, right, bottom e left ao mesmo tempo. O valor negativo faz a caixa ser 6% maior que a capa em todos os lados. Isso é de propósito: quando a imagem aumenta com o zoom e o blur, as bordas não aparecem.*/
+
+    background: var(--p0) center/cover;
+    /*Usa a imagem images/p0.jpg (guardada na variável --p0), centralizada e com cover, que faz a imagem cobrir toda a caixa sem distorcer.*/
+
+    filter: blur(10px) brightness(.38);
+    /* blur(10px): desfoca a foto.
+    brightness(.38): escurece para 38% do brilho original.*/
+
+    animation: kb 22s ease-in-out infinite alternate;
+    /*Liga a animação chamada kb (de "Ken Burns", o efeito de zoom lento em fotos):
+    22s: dura 22 segundos;
+    ease-in-out: começa e termina devagar;
+    infinite: repete para sempre;
+    alternate: vai e volta (aumenta, depois diminui), em vez de pular de volta ao início.
+    
+    A animação em si está definida em @keyframes kb, que aumenta a imagem para scale(1.12).*/
+
+    z-index: -1;
+    /*Manda a camada para trás do conteúdo, para a foto não cobrir o nome, a coroa e o botão.*/
+}
+
+@keyframes kb
+/*Cria uma animação com o nome kb. Esse nome precisa ser igual ao usado na propriedade animation, senão a animação não é encontrada.*/
+    {
+
+    /*Define o ponto final da animação. Normalmente você escreveria também um from (ponto inicial), mas aqui ele foi omitido. Quando isso acontece, o navegador usa como ponto de partida o estado normal do elemento, ou seja, tamanho original, sem transformação*/
+        {
+        transform: scale(1.12);
+    }
+
+    /*Aumenta o elemento para 112% do tamanho original (12% maior), crescendo a partir do centro.
+
+    Juntando tudo
+
+    A animação vai do tamanho normal (scale(1)) até scale(1.12). Como no .hero::before você usou 22s, infinite e alternate:
+
+    Em 22 segundos a foto de fundo cresce devagar até 112%.
+    Depois, em mais 22 segundos, ela volta ao tamanho normal.
+    Isso se repete para sempre.*/
+}
+
+.Coroa {
+    font-size: 3.2rem;
+    color: var(--au);
+    /*Puxa a cor*/
+    text-shadow: 0 0 22px rgba(212, 175, 55, .7);
+}
+
+.nome {
+    font-size: clamp(4.6rem, 22vw, 8.5rem);
+    /*A função clamp recebe três valores e escolhe um deles:
+    4.6rem é o mínimo: a fonte nunca fica menor que isso.
+    22vw é o valor ideal: vw é 1% da largura da tela, então 22vw é 22% da largura. Quanto mais larga a tela, maior a fonte.
+    8.5rem é o máximo: a fonte nunca passa disso.*/
+
+    line-height: 1.3;
+    margin: 18px 0 0;
+    filter: drop-shadow(0 4px 14px rgba(0, 0, 0, .6));
+    /*drop-shadow desenha uma sombra que segue o formato real do que está visível. No caso de um texto, a sombra acompanha o contorno de cada letra.
+
+    Os valores, em ordem
+
+    0: deslocamento horizontal. Zero significa que a sombra não vai nem para a esquerda nem para a direita.
+    4px: deslocamento vertical. A sombra fica 4px mais para baixo, como se a luz viesse de cima.
+    14px: o desfoque. Quanto maior, mais suave e espalhada fica a sombra.
+    rgba(0, 0, 0, .6): a cor da sombra. É preto (0, 0, 0) com 60% de opacidade (.6), então fica escuro, mas não totalmente sólido.
+
+    Por que usar filter e não text-shadow?
+
+    O nome usa a classe .gold, que pinta o texto com um degradê dourado usando background-clip: text e color: transparent. Nesse caso, um text-shadow apareceria por cima do degradê e estragaria o efeito dourado. O filter: drop-shadow é aplicado no elemento já pronto, então a sombra fica atrás sem interferir.
+
+    Resumo: uma sombra suave e escura, levemente para baixo, que faz o nome dourado se destacar do fundo.*/
+}
+
+.idade {
+    font-size: clamp(1.8rem, 7vw, 2.8rem);
+    margin-bottom: 18px;
+}
+
+.hero .foto {
+    margin: 20px auto 26px;
+    width: min(86vw, 440px);
+}
+
+.contador /*Essas regras formam o layout do contador: deixam os blocos (dias, horas, minutos, segundos) lado a lado, centralizados e com espaço entre eles.*/
+{
+    display: flex;
+    gap: 10px; /*espaço entre os blocos*/
+    justify-content: center;
+    margin: 20px 0 28px;
+    flex-wrap: wrap; /*deixa os itens quebrarem para a linha de baixo quando não cabem na largura da tela.*/
+}
+
+.contador div {
+    min-width: 70px;/*largura minima*/
+    padding: 10px 6px; /*espaço dentro*/
+    border: 1px solid var(--au); /*borda*/
+    background: rgba(6, 37, 26, .7); /*fundo*/
+}
+
+.contador b {
+    display: block; /*número em cima, texto embaixo*/
+    font-family: 'Cinzel', serif; /*tipo da fonte*/
+    font-size: 1.8rem;/*tamanho da fonte*/
+    color: var(--au3);/*cor da fonte*/
+    font-weight: 600;/*grossura da fonte*/
+}
+
+.contador span {
+    font-size: .8rem;/*tamanho da fonte*/
+    letter-spacing: .15em;/*aumenta o espaço entre as letras*/
+    text-transform: uppercase;/*letras maiusculas*/
+}
+
+.btn {
+    display: inline-block;/*botão com tamanho próprio*/
+    text-decoration: none;/*remove o sublinhado do link*/
+    font-family: 'Cinzel', serif;/*tipo da fonte*/
+    letter-spacing: .18em;/* aumenta o espaço entre elas*/
+    font-size: .95rem;/*tamanho da fonte*/
+    color: var(--g2);/*cor*/
+    background: linear-gradient(120deg, var(--au2), var(--au3), var(--au)); /*fundo*/
+    padding: 16px 30px; /*espaço dentro*/
+    border-radius: 99px; /*borda*/
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .45),
+        0 0 24px rgba(212, 175, 55, .35); /*caixa de sombra*/
+    transition: transform .3s, box-shadow .3s;/*faz as mudanças de transform e box-shadow acontecerem suavemente em 0,3 segundo, em vez de pular. Isso vale para o efeito do :hover, em que o botão sobe 3px (translateY(-3px))*/
+}
+
+.btn:hover {
+    transform: translateY(-3px);/*Essa regra move o elemento 3px para cima. O translateY desloca no eixo vertical (Y): valor negativo sobe, valor positivo desce.*/
+}
+
+.btn.line {
+    background: none;/*remove o fundo dourado em degradê. O botão fica transparente (sem fundo)*/
+    color: var(--au3);/*cor*/
+    border: 1px solid var(--au);/*borda*/
+    box-shadow: none;/*remove as duas sombras (a preta e o brilho dourado) que o .btn normal tem (sem sombra)*/
+}
+
+.gal {
+    display: grid;/**/
+    gap: 26px;/**/
+    grid-template-columns: 1fr;/**/
+}
+
+@media (min-width: 700px) /**/ {
+    .gal /**/ {
+        grid-template-columns: 1fr 1fr;/**/
+    }
+}
+
+.card {
+    position: relative; /* referência para a coroa ♛ (.card::before) ficar presa no topo do cartão */
+    max-width: 540px; /* largura máxima do cartão */
+    margin: 0 auto 28px; /* margem: cima, laterais, baixo */
+    padding: 38px 26px; /* espaço dentro do cartão */
+    border: 1px solid var(--au); /* borda */
+    background: linear-gradient(
+        160deg,
+        rgba(15, 90, 59, .55),
+        rgba(6, 37, 26, .85)
+    ); /* degradê verde */
+    box-shadow: inset 0 0 0 6px var(--g2),
+                inset 0 0 0 7px var(--au2),
+                0 14px 40px rgba(0, 0, 0, .5); /* moldura dupla por dentro + sombra por fora */
+}
+
+.card::before {
+    content: "♛";/*cria a coroa ♛ no topo do cartão, em cima da borda, como se a borda fosse "cortada" para encaixar o símbolo.(funciona com qualquer texto)*/
+
+    position: absolute; /*tira a coroa do fluxo normal e permite posicioná-la livremente dentro do cartão*/
+
+    top: -22px; /*sobe a coroa 22px acima do topo do cartão*/
+
+    left: 50%; /*coloca o começo da coroa no meio da largura do cartão*/
+
+    transform: translateX(-50%);/*puxa a coroa de volta para a esquerda, metade da largura dela. Junto com o left: 50%, ela fica centralizada de verdade.*/
+
+    padding: 0 12px; /*espaço*/
+    background: var(--g1); /*fundo*/
+    color: var(--au); /*cor coroa*/
+    font-size: 1.8rem; /*tamanho da fonte*/
+    line-height: 1; /*sem espaço extra na linha*/
+}
+
+.card h3 {
+    font-family: 'Cinzel', serif; /*tipo da fonte*/
+    font-weight: 400; /*grossura da fonte*/
+    letter-spacing: .25em; /*espaço entre elas*/
+    font-size: .95rem; /*tamanho da fonte*/
+    color: var(--au); /*cor*/
+    margin-bottom: 14px; /*margem de baixo do título. Ela cria um espaço de 14px entre o h3 e o que vem logo depois*/
+    margin-top: 28px;
+
+}
+
+.card .big {
+    font-family: 'Great Vibes', cursive; /*tipo da fonte*/
+    font-size: clamp(2.4rem, 9vw, 3.4rem); /*tamanho que se adapta à tela */
+    line-height: 1.3; /*altura da linha*/
+}
+
+.card p {
+    font-size: 1.35rem;
+}
+
+.card ul {
+    list-style: none;
+    padding: 0;
+    display: inline-block;
+    text-align: left;
+    font-size: 1.3rem;
+}
+
+.card li {
+    padding: 3px 0;
+}
+
+.card li::before {
+    content: "✦ ";
+    color: var(--au);
+}
+
+.final {
+    padding-bottom: 110px;
+}
+
+footer {
+    padding: 30px 20px 50px;
+    text-align: center;
+    font-size: 25px;
+    color: #b9c9bd;
+}
+
+.s {
+    position: fixed;
+    bottom: -10px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--au3);
+    box-shadow: 0 0 8px var(--au);
+    animation: fl linear infinite;
+    pointer-events: none;
+    z-index: 5;
+}
+
+@keyframes fl {
+    to {
+        transform: translate(30px, -110vh);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .s,
+    .hero::before {
+        animation: none;
+    }
+
+    .revela {
+        transition: none;
+    }
+}
+
+#btn-musica {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 10;
+    padding: 10px 18px;
+    background: rgba(6, 37, 26, .85);
+    cursor: pointer;
+}
